@@ -19,9 +19,6 @@ type sqlite3_stmt = private | Opaque_sqlite3_stmt
 /// Opaque boundary marker; storage belongs to its declared handle or view.
 type sqlite3_value = private | Opaque_sqlite3_value
 
-/// Opaque boundary marker; storage belongs to its declared handle or view.
-type unit = private | Opaque_unit
-
 /// Storage for C typedef `sqlite3_int64`; width declared: long long under LP64.
 module sqlite3_int64 =
     [<Literal>]

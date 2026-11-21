@@ -116,9 +116,12 @@ let openConnectionResourceDescriptor: Expr<ResourceDescriptor> = <@ {
         succeed directory "dotnet" [tool "farscape" "Farscape.Cli.dll"; "project"; "--project"; pilot] |> ignore
     let archive directory =
         let source = File.ReadAllText(at "tests/Fidelity.SQLite.Tests/probe.c")
+        let library = FidprojLoader.load (at "Fidelity.SQLite.fidproj") |> accepted
         let symbols =
-            Directory.GetFiles(at "Bindings", "*.clef", SearchOption.AllDirectories)
-            |> Array.collect (fun path ->
+            library.SourceFiles
+            |> List.toArray
+            |> Array.collect (fun relativePath ->
+                let path = Path.GetFullPath(relativePath, library.ProjectDirectory)
                 Regex.Matches(File.ReadAllText path, "FidelityExtern\\(\"sqlite3\", \"([^\"]+)\"")
                 |> Seq.cast<Match> |> Seq.map (fun m -> m.Groups[1].Value) |> Seq.toArray)
             |> Array.distinct

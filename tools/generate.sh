@@ -8,5 +8,5 @@ if [[ -x /home/hhh/.local/share/mise/installs/dotnet/10/dotnet ]]; then
 fi
 dotnet ../Farscape/src/Farscape.Cli/bin/Debug/net10.0/Farscape.Cli.dll project --project pilot/sqlite.pilot.toml
 # The package owns loading selection; Farscape owns the generated ABI surface.
-sed -i '/^sources = \[/a\    "Loading.clef",' Fidelity.SQLite.fidproj
+sed -i '/^sources = \[/a\    "src/Loading.clef",' Fidelity.SQLite.fidproj
 sed -i '/^\[platform\]/a\loading = "Fidelity.SQLite.Loading.sqliteProcessLink"' Fidelity.SQLite.fidproj

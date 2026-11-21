@@ -9,16 +9,16 @@ target = "cpu"
 [build]
 output_kind = "library"
 sources = [
-    "Loading.clef",
-    "Bindings/Types.clef",
-    "Bindings/Library/Library.clef",
-    "Bindings/Library/LibraryApi.clef",
-    "Bindings/Connection/Connection.clef",
-    "Bindings/Connection/ConnectionApi.clef",
-    "Bindings/Statement/Statement.clef",
-    "Bindings/Statement/StatementApi.clef",
-    "Bindings/Function/Function.clef",
-    "Bindings/Function/FunctionApi.clef",
+    "src/Loading.clef",
+    "src/Types.clef",
+    "src/Library/Library.clef",
+    "src/Library/LibraryApi.clef",
+    "src/Connection/Connection.clef",
+    "src/Connection/ConnectionApi.clef",
+    "src/Statement/Statement.clef",
+    "src/Statement/StatementApi.clef",
+    "src/Function/Function.clef",
+    "src/Function/FunctionApi.clef",
 ]
 
 [link]

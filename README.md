@@ -14,13 +14,13 @@ bash tools/test.sh
 
 Generation uses the already-built Farscape CLI and the installed SQLite header.
 `pilot/sqlite.pilot.toml` is the source of the ABI annotations. Generated code
-lives in `Bindings`: `Types`, `Library`, `Connection`, `Statement`, and
+lives in `src/` in the `Types`, `Library`, `Connection`, `Statement`, and
 `Function`, with four corresponding `*Api.clef` modules. For example, open
 `Fidelity.SQLite.Statement.Api` to use the descriptor-preserving Layer 2 exports.
 The generator emits no `nativeint` or `nativeptr` surface. It preserves SQLite's
 native status codes; it does not invent an error convention.
 
-`tools/generate.sh` restores the package-owned `Loading.clef` source and loading
+`tools/generate.sh` restores the package-owned `src/Loading.clef` source and loading
 selector after Farscape regenerates the project manifest.
 
 ## Zero-copy contracts
@@ -58,7 +58,7 @@ SQLite documents the byte-count and view-validity contracts at
 
 ## Loading
 
-`Loading.clef` declares the dynamic `sqliteProcessLink : ProcessLinkContract`,
+`src/Loading.clef` declares the dynamic `sqliteProcessLink : ProcessLinkContract`,
 plus `StaticArchiveContract` and `ProcessLinkSpec` static-loading values.
 `[platform].loading` selects the process-link **contract**. Static archive
 selection belongs to `[link]`, for example:

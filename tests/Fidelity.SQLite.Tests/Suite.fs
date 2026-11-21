@@ -11,6 +11,7 @@ open Clef.Compiler.Project
 open Clef.Compiler.PSGSaturation.SemanticGraph.Types
 module Diagnostics = Clef.Compiler.PSGSaturation.SemanticGraph.Diagnostics
 module Boundary = Clef.Compiler.PSGSaturation.SemanticGraph.BoundaryEmission
+module PlatformResolution = Clef.Compiler.PSGSaturation.SemanticGraph.PlatformResolution
 
 [<assembly: CollectionBehavior(DisableTestParallelization = true)>]
 do ()
@@ -158,6 +159,73 @@ module Gates =
         for use' in boundary.ReadOnlyBufferUses.Values do Assert.Equal(0, use'.Copies)
         let revision = Clef.Compiler.PSGSaturation.Publication.RevisionPublication.publish checkedProject.CheckResult.Graph |> Harness.accepted
         Assert.Empty(Fidelity.PSG.Integrity.check revision)
+
+    [<Fact>]
+    let ``Selected sqlite3_file descriptor places its pointer at the C member offset`` () =
+        use work = new Harness.Scratch("file-layout")
+        let pilotPath = Harness.at "pilot/sqlite.pilot.toml"
+        let pilot = Farscape.Core.PilotSerializer.loadFromFileDiagnosed pilotPath |> Harness.accepted
+        let header = Path.GetFullPath(List.exactlyOne pilot.Library.Headers, Path.GetDirectoryName pilotPath)
+        let c = Path.Combine(work.Path, "offsetof.c")
+        let executable = Path.Combine(work.Path, "offsetof")
+        let probe = """
+        #include <stddef.h>
+        #include <stdio.h>
+        _Static_assert(_Generic(((struct sqlite3_file *)0)->pMethods,
+            const struct sqlite3_io_methods *: 1, default: 0), "pMethods pointer type");
+        int main(void) {
+            return printf("%zu %zu %zu\n", sizeof(struct sqlite3_file),
+                _Alignof(struct sqlite3_file), offsetof(struct sqlite3_file, pMethods)) < 0;
+        }
+        """
+        File.WriteAllText(c, probe)
+        Harness.succeed work.Path "clang" ["-target"; "x86_64-pc-linux-gnu"; "-std=c11"; "-Werror"; "-include"; header; c; "-o"; executable] |> ignore
+        let measured = (Harness.succeed work.Path executable []).Trim().Split(' ') |> Array.map Int32.Parse
+        let size, alignment, offset =
+            match measured with
+            | [|s; a; o|] -> s, a, o
+            | _ -> failwithf "Incomplete C layout measurement: %A" measured
+
+        let project = Harness.at "Fidelity.SQLite.fidproj"
+        let compareField overrides =
+            let checkedProject = ProjectChecker.checkProjectWithVolatile project overrides |> Harness.accepted
+            Harness.clean checkedProject
+            let graph = checkedProject.CheckResult.Graph
+            let direct =
+                checkedProject.Options.SourceFiles
+                |> List.map (fun path -> Path.GetFullPath(path, checkedProject.Options.ProjectDirectory))
+                |> Set.ofList
+            let descriptors = PlatformResolution.readDescriptors graph
+            let origin id = Path.GetFullPath(graph.Nodes[id].Range.File)
+            let layout =
+                descriptors.Layouts
+                |> List.filter (fun row -> row.Name = "sqlite3_file" && direct.Contains(origin row.Node))
+                |> List.exactlyOne
+            let source = origin layout.Node
+            Assert.Empty(descriptors.Findings |> List.filter (fun finding -> finding.Range.File = source))
+            Assert.True(PlatformResolution.typeName graph.Nodes[layout.Node] = Some "StructDescriptor")
+            Assert.True(layout.Size = Some size && layout.Alignment = Some alignment)
+            let field = List.exactlyOne layout.PhysicalFields
+            Assert.Equal(source, origin field.Node)
+            Assert.Equal("pMethods", field.Name)
+            Assert.Equal("pointer", field.Repr)
+            Assert.Equal(1, field.Count)
+            let result =
+                if field.Offset = offset then Ok ()
+                else Error(sprintf "sqlite3_file.Descriptor.pMethods: expected %d bytes from clang, found %d bytes" offset field.Offset)
+            let _, text = checkedProject.SourceFiles |> List.find (fun (path, _) -> Path.GetFullPath(path) = source)
+            source, text, result
+
+        let source, original, observed = compareField Map.empty
+        Assert.True((observed = Ok ()), sprintf "%A" observed)
+        let fromText = "Name = \"pMethods\"; Offset = 0;"
+        let position = original.IndexOf(fromText, StringComparison.Ordinal)
+        Assert.True(position >= 0 && position = original.LastIndexOf(fromText, StringComparison.Ordinal))
+        let changed = original.Replace(fromText, "Name = \"pMethods\"; Offset = 1;")
+        let actualSource, actualText, refusal = compareField (Map.ofList [source, changed])
+        Assert.Equal(source, actualSource)
+        Assert.Equal(changed, actualText)
+        Assert.True((refusal = Error "sqlite3_file.Descriptor.pMethods: expected 0 bytes from clang, found 1 bytes"), sprintf "%A" refusal)
 
     [<Fact>]
     let ``Generator zero pointer surface and Static Binding Elision`` () =

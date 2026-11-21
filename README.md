@@ -14,7 +14,7 @@ bash tools/test.sh
 
 Generation uses the already-built Farscape CLI and the installed SQLite header.
 `pilot/sqlite.pilot.toml` is the source of the ABI annotations. Generated code
-lives in `Bindings/SQLite`: `Types`, `Library`, `Connection`, `Statement`, and
+lives in `Bindings`: `Types`, `Library`, `Connection`, `Statement`, and
 `Function`, with four corresponding `*Api.clef` modules. For example, open
 `Fidelity.SQLite.Statement.Api` to use the descriptor-preserving Layer 2 exports.
 The generator emits no `nativeint` or `nativeptr` surface. It preserves SQLite's

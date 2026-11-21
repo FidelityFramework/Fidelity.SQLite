@@ -16,7 +16,7 @@ macro_prefixes = ["SQLITE_"]
 
 [output]
 mode = "fidelity-wrappers"
-directory = "../Bindings/SQLite"
+directory = "../Bindings"
 
 # This package selects the descriptor-backed declarations below. No unselected
 # header listener struct becomes an additional managed callback API.

@@ -10,15 +10,15 @@ target = "cpu"
 output_kind = "library"
 sources = [
     "Loading.clef",
-    "Bindings/SQLite/Types.clef",
-    "Bindings/SQLite/Library/Library.clef",
-    "Bindings/SQLite/Library/LibraryApi.clef",
-    "Bindings/SQLite/Connection/Connection.clef",
-    "Bindings/SQLite/Connection/ConnectionApi.clef",
-    "Bindings/SQLite/Statement/Statement.clef",
-    "Bindings/SQLite/Statement/StatementApi.clef",
-    "Bindings/SQLite/Function/Function.clef",
-    "Bindings/SQLite/Function/FunctionApi.clef",
+    "Bindings/Types.clef",
+    "Bindings/Library/Library.clef",
+    "Bindings/Library/LibraryApi.clef",
+    "Bindings/Connection/Connection.clef",
+    "Bindings/Connection/ConnectionApi.clef",
+    "Bindings/Statement/Statement.clef",
+    "Bindings/Statement/StatementApi.clef",
+    "Bindings/Function/Function.clef",
+    "Bindings/Function/FunctionApi.clef",
 ]
 
 [link]

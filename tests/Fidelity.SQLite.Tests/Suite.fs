@@ -117,7 +117,7 @@ let openConnectionResourceDescriptor: Expr<ResourceDescriptor> = <@ {
     let archive directory =
         let source = File.ReadAllText(at "tests/Fidelity.SQLite.Tests/probe.c")
         let symbols =
-            Directory.GetFiles(at "Bindings/SQLite", "*.clef", SearchOption.AllDirectories)
+            Directory.GetFiles(at "Bindings", "*.clef", SearchOption.AllDirectories)
             |> Array.collect (fun path ->
                 Regex.Matches(File.ReadAllText path, "FidelityExtern\\(\"sqlite3\", \"([^\"]+)\"")
                 |> Seq.cast<Match> |> Seq.map (fun m -> m.Groups[1].Value) |> Seq.toArray)
@@ -169,6 +169,7 @@ module Gates =
             Harness.generate pilot directory
             let surface = Harness.surface directory
             Assert.Equal(10, surface.Count)
+            Assert.True(Map.containsKey "Fidelity.SQLite.fidproj" surface, "Farscape must write the root manifest")
             for KeyValue(path, bytes) in surface do
                 Assert.False(Regex.IsMatch(Text.Encoding.UTF8.GetString bytes, @"\b(nativeint|nativeptr)\b"), path)
                 if path.EndsWith(".clef") then

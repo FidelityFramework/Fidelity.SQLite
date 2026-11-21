@@ -73,14 +73,26 @@ Changing the selected artifact does not change generated `.clef` or `.fidproj`
 bytes. The static binding elision gate compares every generated surface file and
 checks that a changed byte is detected.
 
+## Regeneration
+
+Run `tools/generate.sh` to regenerate the selected Clef files from the current
+pilot and SQLite headers. The generated source record beside the pilot identifies
+the files owned by the generator. The package selects its authored
+`src/Loading.clef` in the manifest after generation.
+
+Run `tools/generate.sh --delta` during review to retain the previous generated
+sources under `pilot/sqlite.pilot.delta/`. Each review replaces the prior delta.
+Ordinary generation removes it quietly.
+
 ## Verification
 
-Latest leased acceptance: **12/12 passed, 0 failed, 0 skipped** on 2026-11-17
-(15m12s). Source inputs remained unchanged throughout the run.
+The leased suite on 2026-11-21 passed **13 of 13 checks** (16m39s). Source inputs
+remained unchanged throughout the run.
 
-The 12-case xUnit suite checks package admission, regeneration and static elision,
-positive PSG publication, native execution with ArtifactProof, and eight negative
-controls. The controls require source-bound `CCS8424` (unbacked async retention),
+The suite checks package admission, regeneration and static elision, the
+correspondence of the selected `sqlite3_file.pMethods` descriptor to the real C
+layout, positive PSG publication, native execution with ArtifactProof, and eight
+negative controls. The controls require source-bound `CCS8424` (unbacked async retention),
 `CCS8425` (early retirement, reset-as-retirement, stale views after step/reset/
 finalize or suspension), and `CCS8426` (mutation while retained). Only exact,
 dependent `CCS8403` cascades are admitted. One control also invokes Composer and

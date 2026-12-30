@@ -1,4 +1,4 @@
-module Fidelity.SQLite.Loading
+module SQLite.Loading
 
 open BAREWire.Platform
 
@@ -6,7 +6,7 @@ open BAREWire.Platform
 let sqliteProcessLink: ProcessLinkContract = {
     Identity = "fidelity-sqlite-linux-amd64-process-link"
     Version = "1"
-    Source = "Fidelity.SQLite.Loading.sqliteProcessLink"
+    Source = "SQLite.Loading.sqliteProcessLink"
     Library = "sqlite3"
     Runtime = "libc"
     Os = "linux"
@@ -31,7 +31,7 @@ let sqliteStaticProcessLink (archive: StaticArchiveContract) : ProcessLinkSpec =
     Contract = {
         Identity = "fidelity-sqlite-linux-amd64-static-link"
         Version = "1"
-        Source = "Fidelity.SQLite.Loading.sqliteStaticProcessLink"
+        Source = "SQLite.Loading.sqliteStaticProcessLink"
         Library = "sqlite3"
         Runtime = "libc"
         Os = "linux"

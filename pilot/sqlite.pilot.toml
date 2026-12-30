@@ -2,7 +2,7 @@
 # Hosted x86-64 Linux profile; the installed SQLite 3.54.0 header (pkg-config sqlite3),
 # measured by clang. Loading contract: the process-link library "sqlite3" ([link] via
 # link_libraries), resolved by the dynamic loader as libsqlite3.so.0 (Farscape #57, #188).
-# The pilot schema has no soname key; the Fidelity.Platform process-link contract owns it (#57).
+# The pilot schema has no soname key; the Platform process-link contract owns it (#57).
 # Every annotation below states SQLite's documented behaviour (the header comments of
 # sqlite3.h 3.54.0, which are the c3ref pages); none is narrowed to make generation pass.
 # Nullability rule: a pointer parameter is nonnull unless the documentation gives NULL a
@@ -71,7 +71,7 @@ callback_invocations = [
 [[options.bindings]]
 name = "sqlite3_busy_handler"
 callback_invocations = [
-    { parameter = 1, identity = "sqlite3-busy-handler", version = "3.54.0", source = "https://sqlite.org/c3ref/busy_handler.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-no-busy-handler", version = "3.54.0", source = "https://sqlite.org/c3ref/busy_handler.html" }, context = { argument = 0, parameter = 2 }, retention = { owner_parameter = 0, redefined_by = [0], releases = [ { binding = "Fidelity.SQLite.Connection.sqlite3_close_v2", parameter = 0 }, { binding = "Fidelity.SQLite.Connection.sqlite3_busy_timeout", parameter = 0 } ] } },
+    { parameter = 1, identity = "sqlite3-busy-handler", version = "3.54.0", source = "https://sqlite.org/c3ref/busy_handler.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-no-busy-handler", version = "3.54.0", source = "https://sqlite.org/c3ref/busy_handler.html" }, context = { argument = 0, parameter = 2 }, retention = { owner_parameter = 0, redefined_by = [0], releases = [ { binding = "SQLite.Connection.sqlite3_close_v2", parameter = 0 }, { binding = "SQLite.Connection.sqlite3_busy_timeout", parameter = 0 } ] } },
 ]
 
 # --- Statement --------------------------------------------------------------
@@ -104,7 +104,7 @@ read_only_buffers = [
 name = "sqlite3_bind_text"
 constant_parameters = ["", "", "", "", "SQLITE_STATIC"]
 read_only_buffers = [
-    { parameter = 2, content = "text", extent = { count_parameter = 3 }, retention = { kind = "retained_until", owner_parameter = 0, redefined_by = [0, 1], releases = [ { binding = "Fidelity.SQLite.Statement.sqlite3_clear_bindings", parameter = 0 }, { binding = "Fidelity.SQLite.Statement.sqlite3_finalize", parameter = 0 } ] }, hypothesis = { identity = "sqlite3-bind-text-static", version = "3.54.0", source = "https://sqlite.org/c3ref/bind_blob.html" } },
+    { parameter = 2, content = "text", extent = { count_parameter = 3 }, retention = { kind = "retained_until", owner_parameter = 0, redefined_by = [0, 1], releases = [ { binding = "SQLite.Statement.sqlite3_clear_bindings", parameter = 0 }, { binding = "SQLite.Statement.sqlite3_finalize", parameter = 0 } ] }, hypothesis = { identity = "sqlite3-bind-text-static", version = "3.54.0", source = "https://sqlite.org/c3ref/bind_blob.html" } },
 ]
 buffer_absences = [
     { parameter = 2, hypothesis = { identity = "sqlite3-bind-text-null", version = "3.54.0", source = "https://sqlite.org/c3ref/bind_blob.html" } },
@@ -114,7 +114,7 @@ buffer_absences = [
 name = "sqlite3_bind_blob"
 constant_parameters = ["", "", "", "", "SQLITE_STATIC"]
 read_only_buffers = [
-    { parameter = 2, content = "bytes", extent = { count_parameter = 3 }, retention = { kind = "retained_until", owner_parameter = 0, redefined_by = [0, 1], releases = [ { binding = "Fidelity.SQLite.Statement.sqlite3_clear_bindings", parameter = 0 }, { binding = "Fidelity.SQLite.Statement.sqlite3_finalize", parameter = 0 } ] }, hypothesis = { identity = "sqlite3-bind-blob-static", version = "3.54.0", source = "https://sqlite.org/c3ref/bind_blob.html" } },
+    { parameter = 2, content = "bytes", extent = { count_parameter = 3 }, retention = { kind = "retained_until", owner_parameter = 0, redefined_by = [0, 1], releases = [ { binding = "SQLite.Statement.sqlite3_clear_bindings", parameter = 0 }, { binding = "SQLite.Statement.sqlite3_finalize", parameter = 0 } ] }, hypothesis = { identity = "sqlite3-bind-blob-static", version = "3.54.0", source = "https://sqlite.org/c3ref/bind_blob.html" } },
 ]
 buffer_absences = [
     { parameter = 2, hypothesis = { identity = "sqlite3-bind-blob-null", version = "3.54.0", source = "https://sqlite.org/c3ref/bind_blob.html" } },
@@ -146,10 +146,10 @@ read_only_buffers = [
     { parameter = 1, content = "text", extent = { nul_terminated = true }, retention = { kind = "during_call" }, hypothesis = { identity = "sqlite3-create-function-name", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html" } },
 ]
 callback_invocations = [
-    { parameter = 5, identity = "sqlite3-function-xFunc", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-function-no-xFunc", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html" }, counted_arrays = [ { argument = 2, count_argument = 1, element = "handle" } ], retention = { owner_parameter = 0, redefined_by = [0, 1, 2, 3], releases = [ { binding = "Fidelity.SQLite.Connection.sqlite3_close_v2", parameter = 0 } ] } },
-    { parameter = 6, identity = "sqlite3-function-xStep", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-function-no-xStep", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html" }, counted_arrays = [ { argument = 2, count_argument = 1, element = "handle" } ], retention = { owner_parameter = 0, redefined_by = [0, 1, 2, 3], releases = [ { binding = "Fidelity.SQLite.Connection.sqlite3_close_v2", parameter = 0 } ] } },
-    { parameter = 7, identity = "sqlite3-function-xFinal", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-function-no-xFinal", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html" }, retention = { owner_parameter = 0, redefined_by = [0, 1, 2, 3], releases = [ { binding = "Fidelity.SQLite.Connection.sqlite3_close_v2", parameter = 0 } ] } },
-    { parameter = 8, identity = "sqlite3-function-xDestroy", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-function-no-xDestroy", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html" }, context = { argument = 0, parameter = 4 }, retention = { owner_parameter = 0, redefined_by = [0, 1, 2, 3], releases = [ { binding = "Fidelity.SQLite.Connection.sqlite3_close_v2", parameter = 0 } ] } },
+    { parameter = 5, identity = "sqlite3-function-xFunc", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-function-no-xFunc", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html" }, counted_arrays = [ { argument = 2, count_argument = 1, element = "handle" } ], retention = { owner_parameter = 0, redefined_by = [0, 1, 2, 3], releases = [ { binding = "SQLite.Connection.sqlite3_close_v2", parameter = 0 } ] } },
+    { parameter = 6, identity = "sqlite3-function-xStep", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-function-no-xStep", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html" }, counted_arrays = [ { argument = 2, count_argument = 1, element = "handle" } ], retention = { owner_parameter = 0, redefined_by = [0, 1, 2, 3], releases = [ { binding = "SQLite.Connection.sqlite3_close_v2", parameter = 0 } ] } },
+    { parameter = 7, identity = "sqlite3-function-xFinal", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-function-no-xFinal", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html" }, retention = { owner_parameter = 0, redefined_by = [0, 1, 2, 3], releases = [ { binding = "SQLite.Connection.sqlite3_close_v2", parameter = 0 } ] } },
+    { parameter = 8, identity = "sqlite3-function-xDestroy", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html", scope = "retained", absence_hypothesis = { identity = "sqlite3-function-no-xDestroy", version = "3.54.0", source = "https://sqlite.org/c3ref/create_function.html" }, context = { argument = 0, parameter = 4 }, retention = { owner_parameter = 0, redefined_by = [0, 1, 2, 3], releases = [ { binding = "SQLite.Connection.sqlite3_close_v2", parameter = 0 } ] } },
 ]
 
 [[options.bindings]]
@@ -162,28 +162,28 @@ result_range = { identity = "sqlite3-value-bytes", version = "3.54.0", source = 
 
 [[options.bindings]]
 name = "sqlite3_column_text"
-borrowed_result = { content = "text", owner_parameter = 0, extent = { binding = "Fidelity.SQLite.Statement.sqlite3_column_bytes", arguments = [0, 1] }, invalidated_by = [ { binding = "Fidelity.SQLite.Statement.sqlite3_step", parameter = 0 }, { binding = "Fidelity.SQLite.Statement.sqlite3_reset", parameter = 0 }, { binding = "Fidelity.SQLite.Statement.sqlite3_finalize", parameter = 0 } ], hypothesis = { identity = "sqlite3-column-text-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/column_blob.html" } }
+borrowed_result = { content = "text", owner_parameter = 0, extent = { binding = "SQLite.Statement.sqlite3_column_bytes", arguments = [0, 1] }, invalidated_by = [ { binding = "SQLite.Statement.sqlite3_step", parameter = 0 }, { binding = "SQLite.Statement.sqlite3_reset", parameter = 0 }, { binding = "SQLite.Statement.sqlite3_finalize", parameter = 0 } ], hypothesis = { identity = "sqlite3-column-text-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/column_blob.html" } }
 
 [[options.bindings]]
 name = "sqlite3_column_blob"
-borrowed_result = { content = "bytes", owner_parameter = 0, extent = { binding = "Fidelity.SQLite.Statement.sqlite3_column_bytes", arguments = [0, 1] }, invalidated_by = [ { binding = "Fidelity.SQLite.Statement.sqlite3_step", parameter = 0 }, { binding = "Fidelity.SQLite.Statement.sqlite3_reset", parameter = 0 }, { binding = "Fidelity.SQLite.Statement.sqlite3_finalize", parameter = 0 }, { binding = "Fidelity.SQLite.Statement.sqlite3_column_text", parameter = 0 } ], hypothesis = { identity = "sqlite3-column-blob-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/column_blob.html" } }
+borrowed_result = { content = "bytes", owner_parameter = 0, extent = { binding = "SQLite.Statement.sqlite3_column_bytes", arguments = [0, 1] }, invalidated_by = [ { binding = "SQLite.Statement.sqlite3_step", parameter = 0 }, { binding = "SQLite.Statement.sqlite3_reset", parameter = 0 }, { binding = "SQLite.Statement.sqlite3_finalize", parameter = 0 }, { binding = "SQLite.Statement.sqlite3_column_text", parameter = 0 } ], hypothesis = { identity = "sqlite3-column-blob-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/column_blob.html" } }
 
 [[options.bindings]]
 name = "sqlite3_column_name"
-borrowed_result = { content = "text", owner_parameter = 0, extent = { nul_terminated = true }, invalidated_by = [ { binding = "Fidelity.SQLite.Statement.sqlite3_step", parameter = 0 }, { binding = "Fidelity.SQLite.Statement.sqlite3_finalize", parameter = 0 }, { binding = "Fidelity.SQLite.Statement.sqlite3_column_name", parameter = 0 } ], hypothesis = { identity = "sqlite3-column-name-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/column_name.html" } }
+borrowed_result = { content = "text", owner_parameter = 0, extent = { nul_terminated = true }, invalidated_by = [ { binding = "SQLite.Statement.sqlite3_step", parameter = 0 }, { binding = "SQLite.Statement.sqlite3_finalize", parameter = 0 }, { binding = "SQLite.Statement.sqlite3_column_name", parameter = 0 } ], hypothesis = { identity = "sqlite3-column-name-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/column_name.html" } }
 
 [[options.bindings]]
 name = "sqlite3_value_text"
-borrowed_result = { content = "text", owner_parameter = 0, extent = { binding = "Fidelity.SQLite.Function.sqlite3_value_bytes", arguments = [0] }, invalidated_by = [ { any_owner_call = true } ], hypothesis = { identity = "sqlite3-value-text-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/value_blob.html" } }
+borrowed_result = { content = "text", owner_parameter = 0, extent = { binding = "SQLite.Function.sqlite3_value_bytes", arguments = [0] }, invalidated_by = [ { any_owner_call = true } ], hypothesis = { identity = "sqlite3-value-text-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/value_blob.html" } }
 
 [[options.bindings]]
 name = "sqlite3_value_blob"
-borrowed_result = { content = "bytes", owner_parameter = 0, extent = { binding = "Fidelity.SQLite.Function.sqlite3_value_bytes", arguments = [0] }, invalidated_by = [ { any_owner_call = true } ], hypothesis = { identity = "sqlite3-value-blob-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/value_blob.html" } }
+borrowed_result = { content = "bytes", owner_parameter = 0, extent = { binding = "SQLite.Function.sqlite3_value_bytes", arguments = [0] }, invalidated_by = [ { any_owner_call = true } ], hypothesis = { identity = "sqlite3-value-blob-borrow", version = "3.54.0", source = "https://sqlite.org/c3ref/value_blob.html" } }
 
 # sqlite3_errmsg's buffer can be overwritten or freed by subsequent calls to ANY SQLite
 # interface function including sqlite3_stmt* calls that do not take db (/usr/include/sqlite3.h:4251-4252).
 # AnyOwnerCall on db would be unsound; keep opaque (option<CHandle<int>>) per Farscape#196
-# until BAREWire#16 (https://forge.spkez.dev/FidelityFramework/BAREWire/issues/16) adds AnyLibraryCall.
+# until BAREWire#16 (https://forge.brdpt.dev/FidelityFramework/BAREWire/issues/16) adds AnyLibraryCall.
 
 [[options.bindings]]
 name = "sqlite3_result_error"
@@ -262,13 +262,13 @@ sqlite3_value_text = [0]
 sqlite3_value_blob = [0]
 
 [[namespace]]
-name = "Fidelity.SQLite.Library"
+name = "SQLite.Library"
 description = "Library version, thread-safety mode, initialization and result-code text"
 library = "sqlite3"
 functions = ["sqlite3_libversion", "sqlite3_libversion_number", "sqlite3_sourceid", "sqlite3_threadsafe", "sqlite3_initialize", "sqlite3_shutdown", "sqlite3_errstr", "sqlite3_free"]
 
 [[namespace]]
-name = "Fidelity.SQLite.Connection"
+name = "SQLite.Connection"
 description = "Opening and closing a database connection, one-shot SQL, errors and busy handling"
 library = "sqlite3"
 functions = [
@@ -280,7 +280,7 @@ functions = [
 ]
 
 [[namespace]]
-name = "Fidelity.SQLite.Statement"
+name = "SQLite.Statement"
 description = "Prepared statements: prepare, bind, step, read columns, reset and finalize"
 library = "sqlite3"
 functions = [
@@ -294,7 +294,7 @@ functions = [
 ]
 
 [[namespace]]
-name = "Fidelity.SQLite.Function"
+name = "SQLite.Function"
 description = "Application-defined SQL functions: registration, arguments and results"
 library = "sqlite3"
 functions = [

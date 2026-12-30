@@ -1,4 +1,4 @@
-namespace Fidelity.SQLite.Tests
+namespace SQLite.Tests
 
 open System
 open System.Diagnostics
@@ -53,7 +53,7 @@ module Harness =
     // Test-only ABI adapter. SQLite's generated pointer-reference output parameters
     // remain on the C side; the callback receives a closed, active statement.
     let probeHarness = """module SQLiteHarness
-open Fidelity.SQLite.Types
+open SQLite.Types
 open BAREWire.Descriptors
 
 [<FidelityExtern("sqlite3", "probe_invoke")>]
@@ -96,9 +96,9 @@ let openConnectionResourceDescriptor: Expr<ResourceDescriptor> = <@ {
         let main = Path.Combine(directory, "Main.clef")
         File.WriteAllText(main, source)
         let path = Path.Combine(directory, "Probe.fidproj")
-        File.WriteAllText(path, "[package]\nname = \"SQLiteProbe\"\nversion = \"0.1.0\"\n[compilation]\ntarget = \"cpu\"\n[build]\noutput_kind = \"console\"\nsources = [\"ProbeHarness.clef\", \"Main.clef\"]\n[platform]\ndescription = \"Fidelity.Platform.Linux_x86_64.Description.description\"\nloading = \"Fidelity.SQLite.Loading.sqliteProcessLink\"\nruntime_model = \"libc\"\nos = \"linux\"\narch = \"x86_64\"\n[dependencies]\nsqlite = { path = " + quote (at "Fidelity.SQLite.fidproj") + " }\nlibc = { path = " + quote (Path.GetFullPath(at "../Fidelity.Platform/Environments/Linux/x86_64/Fidelity.Libc.fidproj")) + " }\n")
+        File.WriteAllText(path, "[package]\nname = \"SQLiteProbe\"\nversion = \"0.1.0\"\n[compilation]\ntarget = \"cpu\"\n[build]\noutput_kind = \"console\"\nsources = [\"ProbeHarness.clef\", \"Main.clef\"]\n[platform]\ndescription = \"Platform.Linux_x86_64.Description.description\"\nloading = \"SQLite.Loading.sqliteProcessLink\"\nruntime_model = \"libc\"\nos = \"linux\"\narch = \"x86_64\"\n[dependencies]\nsqlite = { path = " + quote (at "SQLite.fidproj") + " }\nlibc = { path = " + quote (Path.GetFullPath(at "../Platform/Environments/Linux/x86_64/Libc.fidproj")) + " }\n")
         path
-    let positive () = File.ReadAllText(at "tests/Fidelity.SQLite.Tests/Positive.clef")
+    let positive () = File.ReadAllText(at "tests/SQLite.Tests/Positive.clef")
 
     let tool kind name = at ("test-results/scratch/toolchain/" + kind + "/" + name)
     let compile directory path =
@@ -116,8 +116,8 @@ let openConnectionResourceDescriptor: Expr<ResourceDescriptor> = <@ {
     let generate pilot directory =
         succeed directory "dotnet" [tool "farscape" "Farscape.Cli.dll"; "project"; "--project"; pilot] |> ignore
     let archive directory =
-        let source = File.ReadAllText(at "tests/Fidelity.SQLite.Tests/probe.c")
-        let library = FidprojLoader.load (at "Fidelity.SQLite.fidproj") |> accepted
+        let source = File.ReadAllText(at "tests/SQLite.Tests/probe.c")
+        let library = FidprojLoader.load (at "SQLite.fidproj") |> accepted
         let symbols =
             library.SourceFiles
             |> List.toArray
@@ -146,7 +146,7 @@ let openConnectionResourceDescriptor: Expr<ResourceDescriptor> = <@ {
 module Gates =
     [<Fact>]
     let ``Package passes ProjectChecker with zero errors`` () =
-        Harness.check (Harness.at "Fidelity.SQLite.fidproj") |> Harness.clean
+        Harness.check (Harness.at "SQLite.fidproj") |> Harness.clean
 
     [<Fact>]
     let ``Region backed SQLite program publishes zero copy uses`` () =
@@ -186,7 +186,7 @@ module Gates =
             | [|s; a; o|] -> s, a, o
             | _ -> failwithf "Incomplete C layout measurement: %A" measured
 
-        let project = Harness.at "Fidelity.SQLite.fidproj"
+        let project = Harness.at "SQLite.fidproj"
         let compareField overrides =
             let checkedProject = ProjectChecker.checkProjectWithVolatile project overrides |> Harness.accepted
             Harness.clean checkedProject
@@ -240,7 +240,7 @@ module Gates =
             Harness.generate pilot directory
             let surface = Harness.surface directory
             Assert.Equal(10, surface.Count)
-            Assert.True(Map.containsKey "Fidelity.SQLite.fidproj" surface, "Farscape must write the root manifest")
+            Assert.True(Map.containsKey "SQLite.fidproj" surface, "Farscape must write the root manifest")
             for KeyValue(path, bytes) in surface do
                 Assert.False(Regex.IsMatch(Text.Encoding.UTF8.GetString bytes, @"\b(nativeint|nativeptr)\b"), path)
                 if path.EndsWith(".clef") then

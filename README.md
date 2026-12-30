@@ -1,8 +1,8 @@
-# Fidelity.SQLite
+# SQLite
 
 Generated Clef bindings for SQLite on Linux x86-64, with BAREWire boundary
 contracts and a proof-substantiated integration suite. The package depends on
-`../Fidelity.Platform/Profiles/Linux_x86_64_Default/Fidelity.Platform.fidproj`
+`../Platform/Profiles/Linux_x86_64_Default/Platform.fidproj`
 and `../BAREWire/src/BAREWire.BindingMetadata.fidproj`.
 
 ## Generate and use
@@ -16,7 +16,7 @@ Generation uses the already-built Farscape CLI and the installed SQLite header.
 `pilot/sqlite.pilot.toml` is the source of the ABI annotations. Generated code
 lives in `src/` in the `Types`, `Library`, `Connection`, `Statement`, and
 `Function`, with four corresponding `*Api.clef` modules. For example, open
-`Fidelity.SQLite.Statement.Api` to use the descriptor-preserving Layer 2 exports.
+`SQLite.Statement.Api` to use the descriptor-preserving Layer 2 exports.
 The generator emits no `nativeint` or `nativeptr` surface. It preserves SQLite's
 native status codes; it does not invent an error convention.
 
@@ -43,7 +43,7 @@ selector after Farscape regenerates the project manifest.
 
 Storage remains caller-owned. Use a lexical `Region.create`/`Region.alloc` scope,
 retire retained bindings before `Region.release`, and consume column views before
-step/reset/finalize or suspension. `tests/Fidelity.SQLite.Tests/Positive.clef`
+step/reset/finalize or suspension. `tests/SQLite.Tests/Positive.clef`
 shows this pattern using the generated API modules and an explicitly annotated
 single-exit function.
 

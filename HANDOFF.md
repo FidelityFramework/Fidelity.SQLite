@@ -1,4 +1,4 @@
-# Fidelity.SQLite upstream binding increment — 2026-11-17
+# SQLite upstream binding increment — 2026-11-17
 
 **Acceptance:** unfiltered `bash tools/test.sh` passed **12/12, 0 failed,
 0 skipped**, in **15m12s**, on 2026-11-17 (14:51:59–15:07:12 EST), under Bozzetto
@@ -62,7 +62,7 @@ calls, decoy/dead reads, swapped arms and missing/altered termination guards.
 
 **Leased evidence:** builds use `--no-restore -p:BuildProjectReferences=false`;
 the compiler chain was rebuilt incrementally. SQLite sets
-`BOZZETTO_PROJECT=/home/hhh/repos/Fidelity.SQLite`, freezes tool distributions,
+`BOZZETTO_PROJECT=/home/hhh/repos/SQLite`, freezes tool distributions,
 checks nine shared assembly hashes and source-input stability, and never builds
 siblings. One read-only reviewer checked the implementation and controls,
 reported three concrete gaps, and confirmed their fixes without rerunning gates.
@@ -98,10 +98,10 @@ suites pass. The borrowed companion artifact profile is Linux x86-64.
 **Retrieval:** no snapshot. retrieval.spkez.dev DNS was reported unavailable;
 bounded local reads use the owner's named fidelity-lookup §3 exception.
 Bozzetto files use its outside-index exception. No indexed freshness claim.
-Project context came only from [Farscape #196](https://forge.spkez.dev/FidelityFramework/Farscape/issues/196),
-[Farscape #220](https://forge.spkez.dev/FidelityFramework/Farscape/issues/220),
-[Composer #185](https://forge.spkez.dev/FidelityFramework/Composer/issues/185),
-and [Bozzetto development](https://forge.spkez.dev/FidelityFramework/Bozzetto/wiki/development).
+Project context came only from [Farscape #196](https://forge.brdpt.dev/FidelityFramework/Farscape/issues/196),
+[Farscape #220](https://forge.brdpt.dev/FidelityFramework/Farscape/issues/220),
+[Composer #185](https://forge.brdpt.dev/FidelityFramework/Composer/issues/185),
+and [Bozzetto development](https://forge.brdpt.dev/FidelityFramework/Bozzetto/wiki/development).
 The requested local handoff template was absent.
 
 **Growth:** existing owners were extended. SQLite new-file reasons from the
@@ -149,7 +149,7 @@ Alex              764b9b86a905c2f43bdbd141ac6d7aa9c0840579
 Composer          5e2fa45be868f9af2db1a8b0b7b48acd08a2a99d
 Farscape          6ba7f8d2c21519cd3ea0c3f9f68df39cbd24d08c
 Fidelity.PSG      47e002777ab3e3da2192dc7d847a005c5452fb20
-Fidelity.Platform a2d8169d28ff79ad02882c08ea4094ff182fda56
+Platform a2d8169d28ff79ad02882c08ea4094ff182fda56
 BAREWire          35d61cf7d1b36024ac90070b0c3d33d14cbefc47
-Fidelity.SQLite   354ec72225dbc596b78d05f41ae7406bfb3343cd
+SQLite   354ec72225dbc596b78d05f41ae7406bfb3343cd
 ```

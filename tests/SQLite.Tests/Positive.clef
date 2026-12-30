@@ -1,8 +1,8 @@
 module SQLiteProbe
 
-open Fidelity.SQLite.Types
-open Fidelity.SQLite.Connection.Api
-open Fidelity.SQLite.Statement.Api
+open SQLite.Types
+open SQLite.Connection.Api
+open SQLite.Statement.Api
 
 let runProbe (stmt: CHandle<sqlite3_stmt>) (db: CHandle<sqlite3>) : int =
     let region = Region.create 4

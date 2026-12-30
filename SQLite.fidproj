@@ -1,5 +1,5 @@
 [package]
-name = "Fidelity.SQLite"
+name = "SQLite"
 version = "0.1.0"
 description = "Generated bindings for sqlite3."
 
@@ -25,12 +25,12 @@ sources = [
 libraries = ["sqlite3"]
 
 [platform]
-loading = "Fidelity.SQLite.Loading.sqliteProcessLink"
-description = "Fidelity.Platform.Linux_x86_64.Description.description"
+loading = "SQLite.Loading.sqliteProcessLink"
+description = "Platform.Linux_x86_64.Description.description"
 runtime_model = "libc"
 os = "linux"
 arch = "x86_64"
 
 [dependencies]
-"Fidelity.Platform" = { path = "../Fidelity.Platform/Profiles/Linux_x86_64_Default/Fidelity.Platform.fidproj" }
-BAREWire = { path = "../BAREWire/src/BAREWire.BindingMetadata.fidproj" }
+"Platform" = { path = "../Platform/Profiles/Linux_x86_64_Default/Platform.fidproj" }
+BAREWire = { path = "../BAREWire/clef/BAREWire.BindingMetadata.fidproj" }

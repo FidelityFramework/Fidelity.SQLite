@@ -20,7 +20,7 @@
     <Reference Include="Alex"><HintPath>$(ComposerBin)/Alex.dll</HintPath></Reference>
     <Reference Include="Composer"><HintPath>$(ComposerBin)/Composer.dll</HintPath></Reference>
     <Reference Include="BAREWire"><HintPath>$(ComposerBin)/BAREWire.dll</HintPath></Reference>
-    <Reference Include="Data"><HintPath>$(ComposerBin)/Data.dll</HintPath></Reference>
+    <Reference Include="Fidelity.Data"><HintPath>$(ComposerBin)/Fidelity.Data.dll</HintPath></Reference>
     <Reference Include="XParsec"><HintPath>$(ComposerBin)/XParsec.dll</HintPath></Reference>
     <Reference Include="Fidelity.FSharp.Incremental"><HintPath>$(ComposerBin)/Fidelity.FSharp.Incremental.dll</HintPath></Reference>
     <Reference Include="Fidelity.FSharp.Incremental.Hosting"><HintPath>$(ComposerBin)/Fidelity.FSharp.Incremental.Hosting.dll</HintPath></Reference>

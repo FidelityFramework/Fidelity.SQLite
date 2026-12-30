@@ -23,10 +23,10 @@ import hashlib, json, subprocess, tomllib
 root=Path.cwd()
 paths=list((root/'test-results/scratch/toolchain').rglob('*.dll'))+list((root/'tests/SQLite.Tests/bin/Debug/net10.0').glob('*.dll'))
 manifest={str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
-for name in ['Composer','Clef.Compiler.Service','Fidelity.PSG','Alex','BAREWire','Data','XParsec','Fidelity.FSharp.Incremental','Fidelity.FSharp.Incremental.Hosting']:
+for name in ['Composer','Clef.Compiler.Service','Fidelity.PSG','Alex','BAREWire','Fidelity.Data','XParsec','Fidelity.FSharp.Incremental','Fidelity.FSharp.Incremental.Hosting']:
     if manifest['test-results/scratch/toolchain/composer/'+name+'.dll'] != manifest['tests/SQLite.Tests/bin/Debug/net10.0/'+name+'.dll']:
         raise SystemExit('Shared assembly mismatch: '+name)
-heads={name:subprocess.check_output(['git','-C',str(root.parent/name),'rev-parse','HEAD'],text=True).strip() for name in ['SQLite','Farscape','Composer','clef','Fidelity.PSG','Alex','BAREWire','Platform']}
+heads={name:subprocess.check_output(['git','-C',str(root.parent/name),'rev-parse','HEAD'],text=True).strip() for name in ['SQLite','Farscape','Composer','clef','PHG','Alex','BAREWire','Platform']}
 inputs={}
 def bind(path):
     path=path.resolve()

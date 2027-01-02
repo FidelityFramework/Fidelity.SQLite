@@ -5,6 +5,8 @@ contracts and a proof-substantiated integration suite. The package depends on
 `../Platform/Profiles/Linux_x86_64_Default/Platform.fidproj`
 and `../BAREWire/src/BAREWire.BindingMetadata.fidproj`.
 
+[Issues](https://forge.brdpt.dev/FidelityFramework/SQLite/issues) | [Milestones](https://forge.brdpt.dev/FidelityFramework/SQLite/milestones)
+
 ## Generate and use
 
 ```sh
